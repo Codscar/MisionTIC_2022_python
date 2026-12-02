@@ -1,0 +1,20 @@
+name: turno
+on:
+  push:
+    branches: [ccr-1be32f29-jf88jh]
+    paths: [turno/vigilar.py, .github/workflows/turno.yml]
+permissions:
+  statuses: write
+  contents: read
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python turno/vigilar.py
+        env:
+          TICKET_URL: "https://zeroq.cl/qr/3698/35731/206/AG/2026-12-02T17:19:48.641Z"
+          MI_TURNO: "206"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
