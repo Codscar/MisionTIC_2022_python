@@ -6,8 +6,8 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: echo skip
       - run: python turno/probe.py "https://zeroq.cl/qr/3698/35731/206/AG/2026-12-02T17:19:48.641Z"
