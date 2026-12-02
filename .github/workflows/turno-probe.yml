@@ -1,0 +1,13 @@
+name: turno-probe
+on:
+  push:
+    branches: [ccr-1be32f29-jf88jh]
+    paths: [turno/probe.py, .github/workflows/turno-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.47.0 && python -m playwright install --with-deps chromium
+      - run: python turno/probe.py "https://zeroq.cl/qr/3698/35731/206/AG/2026-12-02T17:19:48.641Z"
